@@ -19,22 +19,23 @@
 .button-quiet:hover { background: var(--teal); color: #fff; }
 
 /* Moving background */
-.terrain { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.terrain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.terrain { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.terrain canvas { position: absolute; max-width: none; }
+.terrain .terrain-lines { inset: 0; width: 100%; height: 100%; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1fr 30vw; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 3vw; min-height: clamp(540px, 100svh, 64vw); padding: 100px 4.5vw 0; }
+.hero { display: grid; grid-template-columns: 1fr 30vw; grid-template-rows: 1fr auto auto 1fr; column-gap: 3vw; min-height: clamp(540px, 100svh, 64vw); padding: 100px 4.5vw 0; }
 .hero h1 { grid-row: 2; font-family: var(--display); font-weight: 700; color: var(--pine); line-height: 0.8; }
 .hello { display: block; margin-bottom: 0.1em; font-size: 5vw; line-height: 1; }
 .name { display: block; margin-left: -0.03em; font-size: 15.2vw; line-height: 0.95; letter-spacing: -0.015em; white-space: nowrap; }
 .hero-text { grid-row: 3; max-width: 36em; margin-top: 2.6vw; }
 .portrait { grid-column: 2; grid-row: 1 / -1; align-self: end; width: 100%; height: 100%; max-height: 50vw; object-fit: cover; object-position: 50% 100%; border-radius: 999px 999px 0 0; }
+.hero-text .actions { padding-bottom: 32px; }
 .lede { margin: 0 0 26px; font-size: clamp(1.05rem, 1.55vw, 1.4rem); color: #123b2d; }
-.hint { grid-row: 4; max-width: 34em; margin: 26px 0 32px; font-size: 0.95rem; line-height: 1.45; color: #123b2d; }
-.hint button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* Sections */
-.section { padding: 128px 0; }
+.section { padding: 48px 0; }
+#skills { padding-bottom: 96px; }
 .title-row { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); }
 .section .title-row, .lead-job .title-row { margin-bottom: 48px; }
 .star { flex: none; width: clamp(56px, 7vw, 90px); height: auto; }
@@ -49,12 +50,12 @@
 .points li::before { content: ''; position: absolute; left: 0; top: 0.58em; width: 9px; height: 9px; border-radius: 0 5px 5px 5px; background: var(--teal); }
 
 /* Experience */
-.lead-job { padding: 112px 0 104px; background: var(--pine); color: #e4f6ee; }
-.lead-job h3 { font-family: var(--display); font-size: clamp(3rem, 9vw, 8.2rem); line-height: 0.95; letter-spacing: -0.01em; color: #fff; }
-.lead-job-detail { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px 48px; margin-top: 48px; font-size: 1.2rem; }
+.lead-job { padding: 80px 0 72px; background: var(--pine); color: #e4f6ee; }
+.lead-job h3 { font-family: var(--display); font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.05; color: #fff; }
+.lead-job-detail { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px 48px; margin-top: 28px; font-size: 1.125rem; }
 .lead-job-detail > p { color: var(--blush); }
 .lead-job-detail li + li { margin-top: 14px; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 128px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 72px 0 32px; }
 .job-meta { margin: 16px 0 24px; }
 .edu { margin-top: 20px; }
 .edu li { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; }
@@ -122,14 +123,15 @@
   .nav { top: 10px; }
   .nav nav { gap: 0; padding: 4px; }
   .nav a { padding: 8px 10px; font-size: 0.875rem; }
-  .section { padding: 80px 0; }
-  .split { gap: 18px; padding-top: 80px; }
+  .section { padding: 36px 0; }
+  #skills { padding-bottom: 72px; }
+  .split { gap: 18px; padding-top: 48px; }
   .button { padding: 12px 18px; font-size: 1rem; }
   .section .title-row, .lead-job .title-row { margin-bottom: 32px; }
   .leaf { padding: 21px 36px 13px; }
   .sub { margin-top: 64px; }
-  .lead-job { padding: 72px 0; }
-  .lead-job-detail { grid-template-columns: 1fr; margin-top: 32px; font-size: 1.1rem; }
+  .lead-job { padding: 60px 0; }
+  .lead-job-detail { grid-template-columns: 1fr; margin-top: 24px; font-size: 1.0625rem; }
   .panel { padding: 32px 22px; }
   .project-text { padding: 28px 22px 34px; }
   .skills { padding: 8px 24px; }
@@ -143,8 +145,7 @@
   .hello { font-size: 11vw; }
   .name { font-size: 24vw; }
   .hero-text { margin-top: 16px; }
-  .hint { margin: 22px 0 30px; }
-  .portrait { order: 1; align-self: center; width: 84%; height: auto; max-height: none; aspect-ratio: 5 / 6; }
+    .portrait { order: 1; margin-top: 32px; align-self: center; width: 84%; height: auto; max-height: none; aspect-ratio: 5 / 6; }
 }
 
 @media (max-width: 460px) {

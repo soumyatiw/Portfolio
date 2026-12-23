@@ -27,12 +27,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
-  /* Shown only where WebGL is missing */
-  background: linear-gradient(-45deg, #c3e3d6, #fcebe9, #9fcfbe, #e2f1ea, #fcebe9) 0 50% / 400% 400% fixed;
-  animation: drift 24s ease-in-out infinite alternate;
+  background: #d9ece4;
 }
-
-@keyframes drift { to { background-position: 100% 50%; } }
 
 h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -43,5 +39,5 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, body { transition: none !important; animation: none !important; }
+  * { transition: none !important; }
 }

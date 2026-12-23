@@ -16,10 +16,6 @@ export default function Hero() {
           <a className="button button-quiet" href={links.resume} download>Download resume</a>
         </div>
       </div>
-      <p className="hint">
-        The background is a loss landscape. Click it to drop a point and watch gradient descent roll it downhill.{' '}
-        <button type="button" onClick={() => window.dispatchEvent(new Event('drop-points'))}>Drop ten points</button>
-      </p>
     </section>
   )
 }

@@ -1,6 +1,12 @@
-// The background surface. The same formula runs here and in the shader below,
-// so points roll on exactly the shape that is drawn.
-export const WELL = 0.9
+// The moving surface behind the page: smooth hills that drift with time.
+export function height(x, y, t, m) {
+  const h =
+    Math.sin(1.7 * x + 0.6 * Math.sin(1.3 * y + t * 0.5) + t * 0.3) +
+    Math.sin(2.3 * y - 0.8 * Math.sin(1.1 * x - t * 0.4) + t * 0.2) +
+    0.6 * Math.sin(1.9 * (x + y) + t * 0.35)
+  const d = (x - m.x) ** 2 + (y - m.y) ** 2
+  return h - 0.9 * m.on * Math.exp(-d * 9) // a soft dip under the cursor
+}
 
 // Colour sets. `ground` runs from the lowest part of the surface to the highest,
 // and `card` tints the coloured cards to match. Change PALETTE to switch.
@@ -11,51 +17,30 @@ export const PALETTES = {
 }
 export const PALETTE = 'sage'
 
-export function height(x, y, t, m) {
-  const h =
-    Math.sin(1.7 * x + 0.6 * Math.sin(1.3 * y + t * 0.5) + t * 0.3) +
-    Math.sin(2.3 * y - 0.8 * Math.sin(1.1 * x - t * 0.4) + t * 0.2) +
-    0.6 * Math.sin(1.9 * (x + y) + t * 0.35)
-  const d = (x - m.x) ** 2 + (y - m.y) ** 2
-  return h - WELL * m.on * Math.exp(-d * 9)
+const LOW = -3.6
+const HIGH = 2.7
+const STEPS = 512
+
+const smooth = (a, b, v) => {
+  const k = Math.min(1, Math.max(0, (v - a) / (b - a)))
+  return k * k * (3 - 2 * k)
 }
 
-export function slope(x, y, t, m) {
-  const e = 0.004
-  return [
-    (height(x + e, y, t, m) - height(x - e, y, t, m)) / (2 * e),
-    (height(x, y + e, t, m) - height(x, y - e, t, m)) / (2 * e),
-  ]
+// A lookup table from height to colour, blended in linear light so mixes stay clean.
+export function colourTable(ground) {
+  const stops = ground.map((hex) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2))
+  const table = new Uint8ClampedArray(STEPS * 3)
+  for (let i = 0; i < STEPS; i++) {
+    const h = LOW + ((HIGH - LOW) * i) / (STEPS - 1)
+    const mix = [smooth(-2.4, -0.7, h), smooth(-1.1, 0.8, h), smooth(0.4, 2.2, h)]
+    for (let c = 0; c < 3; c++) {
+      let v = stops[0][c]
+      mix.forEach((k, s) => { v += (stops[s + 1][c] - v) * k })
+      table[i * 3 + c] = 255 * v ** (1 / 2.2)
+    }
+  }
+  return table
 }
 
-export const vertex = `#version 300 es
-in vec2 a;
-void main() { gl_Position = vec4(a, 0.0, 1.0); }`
-
-export const fragment = `#version 300 es
-precision highp float;
-uniform vec2 size;
-uniform float t, scroll;
-uniform vec3 mouse;
-uniform vec3 stops[4]; // linear light, so blends stay clean
-out vec4 color;
-
-void main() {
-  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size.y;
-  p.y += scroll;
-  float h = sin(1.7 * p.x + 0.6 * sin(1.3 * p.y + t * 0.5) + t * 0.3)
-          + sin(2.3 * p.y - 0.8 * sin(1.1 * p.x - t * 0.4) + t * 0.2)
-          + 0.6 * sin(1.9 * (p.x + p.y) + t * 0.35);
-  vec2 d = p - mouse.xy;
-  h -= ${WELL} * mouse.z * exp(-dot(d, d) * 9.0);
-
-  vec3 c = mix(stops[0], stops[1], smoothstep(-2.4, -0.7, h));
-  c = mix(c, stops[2], smoothstep(-1.1, 0.8, h));
-  c = mix(c, stops[3], smoothstep(0.4, 2.2, h));
-  c = pow(c, vec3(1.0 / 2.2));
-
-  float v = h * 4.5;
-  float line = abs(fract(v - 0.5) - 0.5) / fwidth(v);
-  c = mix(c, vec3(0.082, 0.302, 0.204), 0.13 * (1.0 - smoothstep(0.4, 1.5, line)));
-  color = vec4(c, 1.0);
-}`
+export const tableIndex = (h) =>
+  Math.min(STEPS - 1, Math.max(0, Math.round(((h - LOW) / (HIGH - LOW)) * (STEPS - 1)))) * 3
