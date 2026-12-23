@@ -1,24 +1,10 @@
-import Star from "./Star";
+import Star from './Star.jsx'
 
-export default function TitleCard({title}){
-    return (
-        <div style={{
-            display: "flex",
-            alignSelf: "flex-start",
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "40vw"
-        }}>
-            <div className="titCardDiv">
-                <h1 style={{
-                    fontFamily: '"acorn", sans-serif',
-                    color: "white",
-                    fontSize: "60px",
-                }}>{title}</h1>
-            </div>
-            <Star width={"90px"} height={"90px"}/>
-        </div>
-
-        
-    )
+export default function TitleCard({ title, light = false }) {
+  return (
+    <div className="title-row">
+      <h2 className={light ? 'leaf leaf-blush' : 'leaf'}>{title}</h2>
+      <Star />
+    </div>
+  )
 }

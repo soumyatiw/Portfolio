@@ -1,27 +1,15 @@
+import { links } from '../content.js'
 
-export default function Header({ pageChange, page }) {
-    function styleButton(name) {
-        return {
-            backgroundColor: page === name ? "rgb(255,255,255,0.5)" : 'transparent',
-            borderRadius: "15px",
-            cursor: "pointer"
-        }
-    }
-
-    const handleResumeDownload = () => {
-        const link = document.createElement('a');
-        link.href = '/assets/Resume_Soumya_Tiwari.pdf';
-        link.download = 'Resume_Soumya_Tiwari.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
-
-    return (
-        <div className='headerSection'>
-            <div className="navButton" onClick={() => pageChange("about")} style={styleButton("about")}>About</div>
-            <div className="navButton" onClick={() => pageChange("projects")} style={styleButton("projects")}>Projects</div>
-            <div className="navButton" onClick={handleResumeDownload}>Resume</div>
-        </div>
-    )
+export default function Header() {
+  return (
+    <header className="nav">
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a className="nav-resume" href={links.resume} download>Resume</a>
+      </nav>
+    </header>
+  )
 }

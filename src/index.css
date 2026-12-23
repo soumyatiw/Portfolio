@@ -1,36 +1,47 @@
+@font-face {
+  font-family: 'acorn';
+  src: url('./Components/acorn-7.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
-  /* Color Palette */
-  --primary-dark: #154d34;
-  --primary-teal: #024949;
-  --accent-purple: #D094E5;
-  --accent-teal: #60cdab;
-  --accent-pink: #fecdcf;
-  --glass-white: rgba(255, 255, 255, 0.5);
-  --glass-white-light: rgba(255, 255, 255, 0.2);
-  
-  /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
-  --shadow-lg: 0 10px 25px rgba(112, 112, 112, 0.4);
-  --shadow-hover: 0 6px 10px rgba(0, 0, 0, 0.2);
-  
-  /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
-  --transition-slow: 0.5s ease;
+  --pine: #154d34;
+  --teal: #024949;
+  --ink: #21453a;
+  --blush: #fbd0d2;
+  --mint: #bfeedf;
+  --mist: #effaf6;
+  --lilac: #e7cdf2;
+  --card: #fbdedb;
+  --leaf: 0 56px 56px 56px;
+  --display: 'acorn', 'Ubuntu', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
 body {
   margin: 0;
-  padding: 0;
   font-family: 'Ubuntu', system-ui, sans-serif;
-  overflow-x: hidden;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  /* Shown only where WebGL is missing */
+  background: linear-gradient(-45deg, #c3e3d6, #fcebe9, #9fcfbe, #e2f1ea, #fcebe9) 0 50% / 400% 400% fixed;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes drift { to { background-position: 100% 50%; } }
+
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, body { transition: none !important; animation: none !important; }
 }
